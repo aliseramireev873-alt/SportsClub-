@@ -11,17 +11,37 @@ public class Athlete {
         this.wins = wins;
     }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public String getName() {
+        return name;
+    }
 
-    public int getAge() { return age; }
-    public void setAge(int age) { this.age = age; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    public Sport getSport() { return sport; }
-    public void setSport(Sport sport) { this.sport = sport; }
+    public int getAge() {
+        return age;
+    }
 
-    public int getWins() { return wins; }
-    public void setWins(int wins) { this.wins = wins; }
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public Sport getSport() {
+        return sport;
+    }
+
+    public void setSport(Sport sport) {
+        this.sport = sport;
+    }
+
+    public int getWins() {
+        return wins;
+    }
+
+    public void setWins(int wins) {
+        this.wins = wins;
+    }
 
     public void addWin() {
         wins++;
@@ -33,7 +53,24 @@ public class Athlete {
 
     @Override
     public String toString() {
-        return "Athlete{name='" + name + "', age=" + age
+        return getRole() + "{name='" + name + "', age=" + age
                 + ", sport=" + sport.getName() + ", wins=" + wins + "}";
+    }
+
+    public String getRole() {
+        return "Athlete";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Athlete a = (Athlete) o;
+        return age == a.age && name.equals(a.name) && sport.equals(a.sport);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(name, age, sport);
     }
 }
